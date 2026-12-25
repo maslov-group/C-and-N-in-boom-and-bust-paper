@@ -1,0 +1,338 @@
+[
+{
+"kind": "spec",
+"K": 2,
+"C": 10.0,
+"media": 400,
+"settled": 400,
+"as_predicted": 184
+},
+{
+"kind": "gen",
+"K": 2,
+"C": 10.0,
+"media": 400,
+"settled": 399,
+"as_predicted": 223
+},
+{
+"kind": "gen",
+"K": 3,
+"C": 10.0,
+"media": 400,
+"settled": 399,
+"as_predicted": 179
+},
+{
+"kind": "gen",
+"K": 4,
+"C": 10.0,
+"media": 400,
+"settled": 400,
+"as_predicted": 180
+},
+{
+"kind": "spec",
+"K": 3,
+"C": 10.0,
+"media": 300,
+"settled": 300,
+"as_predicted": 59
+},
+{
+"kind": "spec",
+"K": 4,
+"C": 10.0,
+"media": 80,
+"settled": 80,
+"as_predicted": 15
+},
+{
+"kind": "spec",
+"K": 2,
+"C": 30.0,
+"media": 400,
+"settled": 400,
+"as_predicted": 229
+},
+{
+"kind": "gen",
+"K": 2,
+"C": 30.0,
+"media": 400,
+"settled": 400,
+"as_predicted": 260
+},
+{
+"kind": "gen",
+"K": 3,
+"C": 30.0,
+"media": 400,
+"settled": 399,
+"as_predicted": 225
+},
+{
+"kind": "gen",
+"K": 4,
+"C": 30.0,
+"media": 400,
+"settled": 400,
+"as_predicted": 227
+},
+{
+"kind": "spec",
+"K": 3,
+"C": 30.0,
+"media": 300,
+"settled": 299,
+"as_predicted": 92
+},
+{
+"kind": "spec",
+"K": 4,
+"C": 30.0,
+"media": 80,
+"settled": 79,
+"as_predicted": 21
+},
+{
+"kind": "spec",
+"K": 2,
+"C": 100.0,
+"media": 400,
+"settled": 400,
+"as_predicted": 274
+},
+{
+"kind": "gen",
+"K": 2,
+"C": 100.0,
+"media": 400,
+"settled": 400,
+"as_predicted": 313
+},
+{
+"kind": "gen",
+"K": 3,
+"C": 100.0,
+"media": 400,
+"settled": 399,
+"as_predicted": 291
+},
+{
+"kind": "gen",
+"K": 4,
+"C": 100.0,
+"media": 400,
+"settled": 396,
+"as_predicted": 299
+},
+{
+"kind": "spec",
+"K": 3,
+"C": 100.0,
+"media": 300,
+"settled": 296,
+"as_predicted": 150
+},
+{
+"kind": "spec",
+"K": 4,
+"C": 100.0,
+"media": 80,
+"settled": 80,
+"as_predicted": 32
+},
+{
+"kind": "spec",
+"K": 2,
+"C": 300.0,
+"media": 400,
+"settled": 400,
+"as_predicted": 323
+},
+{
+"kind": "gen",
+"K": 2,
+"C": 300.0,
+"media": 400,
+"settled": 399,
+"as_predicted": 350
+},
+{
+"kind": "gen",
+"K": 3,
+"C": 300.0,
+"media": 400,
+"settled": 399,
+"as_predicted": 324
+},
+{
+"kind": "gen",
+"K": 4,
+"C": 300.0,
+"media": 400,
+"settled": 397,
+"as_predicted": 343
+},
+{
+"kind": "spec",
+"K": 3,
+"C": 300.0,
+"media": 300,
+"settled": 299,
+"as_predicted": 208
+},
+{
+"kind": "spec",
+"K": 4,
+"C": 300.0,
+"media": 80,
+"settled": 79,
+"as_predicted": 50
+},
+{
+"kind": "spec",
+"K": 2,
+"C": 1000.0,
+"media": 400,
+"settled": 396,
+"as_predicted": 368
+},
+{
+"kind": "gen",
+"K": 2,
+"C": 1000.0,
+"media": 400,
+"settled": 397,
+"as_predicted": 381
+},
+{
+"kind": "gen",
+"K": 3,
+"C": 1000.0,
+"media": 400,
+"settled": 397,
+"as_predicted": 365
+},
+{
+"kind": "gen",
+"K": 4,
+"C": 1000.0,
+"media": 400,
+"settled": 394,
+"as_predicted": 374
+},
+{
+"kind": "spec",
+"K": 3,
+"C": 1000.0,
+"media": 300,
+"settled": 295,
+"as_predicted": 251
+},
+{
+"kind": "spec",
+"K": 4,
+"C": 1000.0,
+"media": 80,
+"settled": 77,
+"as_predicted": 69
+},
+{
+"kind": "spec",
+"K": 2,
+"C": 3000.0,
+"media": 400,
+"settled": 399,
+"as_predicted": 385
+},
+{
+"kind": "gen",
+"K": 2,
+"C": 3000.0,
+"media": 400,
+"settled": 399,
+"as_predicted": 393
+},
+{
+"kind": "gen",
+"K": 3,
+"C": 3000.0,
+"media": 400,
+"settled": 396,
+"as_predicted": 386
+},
+{
+"kind": "gen",
+"K": 4,
+"C": 3000.0,
+"media": 400,
+"settled": 398,
+"as_predicted": 388
+},
+{
+"kind": "spec",
+"K": 3,
+"C": 3000.0,
+"media": 300,
+"settled": 296,
+"as_predicted": 281
+},
+{
+"kind": "spec",
+"K": 4,
+"C": 3000.0,
+"media": 80,
+"settled": 77,
+"as_predicted": 77
+},
+{
+"kind": "spec",
+"K": 2,
+"C": 10000.0,
+"media": 400,
+"settled": 399,
+"as_predicted": 394
+},
+{
+"kind": "gen",
+"K": 2,
+"C": 10000.0,
+"media": 400,
+"settled": 397,
+"as_predicted": 397
+},
+{
+"kind": "gen",
+"K": 3,
+"C": 10000.0,
+"media": 400,
+"settled": 397,
+"as_predicted": 393
+},
+{
+"kind": "gen",
+"K": 4,
+"C": 10000.0,
+"media": 400,
+"settled": 398,
+"as_predicted": 394
+},
+{
+"kind": "spec",
+"K": 3,
+"C": 10000.0,
+"media": 300,
+"settled": 300,
+"as_predicted": 295
+},
+{
+"kind": "spec",
+"K": 4,
+"C": 10000.0,
+"media": 80,
+"settled": 78,
+"as_predicted": 79
+}
+]

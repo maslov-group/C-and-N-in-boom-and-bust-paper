@@ -1,0 +1,88 @@
+{
+ "note": "generalists, K = 3, C = 300 k0: number of media with two or more stable states among the first `samples` random media; lag settings none, same, 0.2 and 0.5 as in boombust/community.py",
+ "chemostat": {
+  "samples": 6000,
+  "two": 1555
+ },
+ "by_D": [
+  {
+   "D": 1.5,
+   "lag": "none",
+   "samples": 3000,
+   "two": 131
+  },
+  {
+   "D": 1.5,
+   "lag": "0.5",
+   "samples": 4000,
+   "two": 559
+  },
+  {
+   "D": 3,
+   "lag": "none",
+   "samples": 6000,
+   "two": 119
+  },
+  {
+   "D": 3,
+   "lag": "0.5",
+   "samples": 4000,
+   "two": 523
+  },
+  {
+   "D": 10,
+   "lag": "none",
+   "samples": 6000,
+   "two": 68
+  },
+  {
+   "D": 10,
+   "lag": "0.5",
+   "samples": 4000,
+   "two": 499
+  },
+  {
+   "D": 100,
+   "lag": "none",
+   "samples": 6000,
+   "two": 36
+  },
+  {
+   "D": 100,
+   "lag": "0.5",
+   "samples": 4000,
+   "two": 425
+  },
+  {
+   "D": 1000,
+   "lag": "none",
+   "samples": 6000,
+   "two": 26
+  },
+  {
+   "D": 1000,
+   "lag": "0.5",
+   "samples": 4000,
+   "two": 328
+  }
+ ],
+ "same_media": [
+  {
+   "lag": "none",
+   "two": 50
+  },
+  {
+   "lag": "same",
+   "two": 53
+  },
+  {
+   "lag": "0.2",
+   "two": 357
+  },
+  {
+   "lag": "0.5",
+   "two": 499
+  }
+ ],
+ "same_media_samples": 4000
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.so
+*.dylib
+data/share_chunks/
+figures/output/
+.DS_Store
