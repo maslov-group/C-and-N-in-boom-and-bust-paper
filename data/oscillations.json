@@ -1,0 +1,155 @@
+{
+ "note": "Generalists with K = 3 at C = 300 k0, one random pool in one random medium per sample; D = 0: chemostat. oscillations: media in which the community that starts from equal densities oscillates (confirmed in long runs), and those in which it drifts slowly; states: media with two or more stable states in the same pools (ten inocula)",
+ "oscillations": [
+  {
+   "rule": "independent",
+   "D": 0,
+   "media": 300000,
+   "oscillate": 668,
+   "drift": 1877,
+   "drift_examined": 350,
+   "drift_that_oscillate": 1
+  },
+  {
+   "rule": "independent",
+   "D": 1.003,
+   "media": 25000,
+   "oscillate": 49,
+   "drift": 333,
+   "drift_examined": 226,
+   "drift_that_oscillate": 1
+  },
+  {
+   "rule": "independent",
+   "D": 1.01,
+   "media": 44000,
+   "oscillate": 88,
+   "drift": 754,
+   "drift_examined": 754,
+   "drift_that_oscillate": 2
+  },
+  {
+   "rule": "independent",
+   "D": 1.034,
+   "media": 100000,
+   "oscillate": 130,
+   "drift": 2306,
+   "drift_examined": 2074,
+   "drift_that_oscillate": 1
+  },
+  {
+   "rule": "independent",
+   "D": 1.11,
+   "media": 150000,
+   "oscillate": 112,
+   "drift": 3777,
+   "drift_examined": 1550,
+   "drift_that_oscillate": 0
+  },
+  {
+   "rule": "independent",
+   "D": 1.5,
+   "media": 300000,
+   "oscillate": 66,
+   "drift": 8006,
+   "drift_examined": 1450,
+   "drift_that_oscillate": 3
+  },
+  {
+   "rule": "independent",
+   "D": 3,
+   "media": 300000,
+   "oscillate": 17,
+   "drift": 8242,
+   "drift_examined": 700,
+   "drift_that_oscillate": 1
+  },
+  {
+   "rule": "independent",
+   "D": 10,
+   "media": 300000,
+   "oscillate": 5,
+   "drift": 8028,
+   "drift_examined": 350,
+   "drift_that_oscillate": 0
+  },
+  {
+   "rule": "independent",
+   "D": 100,
+   "media": 300000,
+   "oscillate": 0,
+   "drift": 8699,
+   "drift_examined": 100,
+   "drift_that_oscillate": 0
+  },
+  {
+   "rule": "independent",
+   "D": 1000,
+   "media": 300000,
+   "oscillate": 0,
+   "drift": 8478,
+   "drift_examined": 100,
+   "drift_that_oscillate": 0
+  },
+  {
+   "rule": "correlated",
+   "D": 0,
+   "media": 300000,
+   "oscillate": 14,
+   "drift": 1268,
+   "drift_examined": 672,
+   "drift_that_oscillate": 0
+  }
+ ],
+ "states": [
+  {
+   "rule": "independent",
+   "D": 0.0,
+   "media": 10000,
+   "two_or_more": 2074,
+   "nothing_settled": 38
+  },
+  {
+   "rule": "independent",
+   "D": 1.1,
+   "media": 3000,
+   "two_or_more": 184,
+   "nothing_settled": 28
+  },
+  {
+   "rule": "independent",
+   "D": 1.5,
+   "media": 6000,
+   "two_or_more": 176,
+   "nothing_settled": 68
+  },
+  {
+   "rule": "independent",
+   "D": 3.0,
+   "media": 6000,
+   "two_or_more": 77,
+   "nothing_settled": 63
+  },
+  {
+   "rule": "independent",
+   "D": 10.0,
+   "media": 10000,
+   "two_or_more": 75,
+   "nothing_settled": 107
+  },
+  {
+   "rule": "independent",
+   "D": 100.0,
+   "media": 10000,
+   "two_or_more": 41,
+   "nothing_settled": 113
+  },
+  {
+   "rule": "independent",
+   "D": 1000.0,
+   "media": 10000,
+   "two_or_more": 30,
+   "nothing_settled": 94
+  }
+ ]
+}

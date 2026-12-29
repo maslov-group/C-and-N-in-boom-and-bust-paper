@@ -1,4 +1,4 @@
-"""Exact share of random media with founder control for two species against D and C/k0 (Section 3.2 and Figure 2b), 100,000 random pairs. About 30 minutes on two cores."""
+"""Exact share of random media with founder control for two species against D and C/k0 (K = 1 in Figure 3), 100,000 random pairs. About 30 minutes on two cores."""
 import json, os, sys
 from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, ".."))

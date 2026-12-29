@@ -26,4 +26,17 @@ for q in al:
     b = np.where(q > 0, r.uniform(0.2, 1, q.shape), 0); left = np.array([0.0 if (q[i] == 1).any() else r.uniform(0.1, 1) for i in range(3)] + [0.0 if (q[:, j] == 2).any() else r.uniform(0.1, 1) for j in range(3)])
     C, N = el.medium(q, b, left, Yc, Yn); bb, lim, c, n = el.community(C, N, g, Yc, Yn); ok &= np.allclose(bb, b) and (lim == q).all()
 R.append(check("every community is recovered from its designed medium", ok))
+# pairs of real phytoplankton species (Figure 2) and lags (Figure S6)
+import json
+from boombust import lags, real_species as rs
+P = rs.Pairs(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "real_species_traits.json")))["derived"]); C, N = P.medium("P", 1); n = [int(P.founder_control(C, N, D).any(1).sum()) for D in (0, 1.5, 10)]; R.append(check("real species, 1 uM phosphate: %s of 105 pairs with founder control in the chemostat, at D = 1.5 and 10" % n, n == [11, 3, 0]))
+A, B, _ = ts.random_pairs(60, seed=77); c = np.full(121, 100 * cm.K0); m = c * np.geomspace(0.01, 100, 121); l = np.maximum(1 + 2 / 3 * np.random.default_rng(85).standard_normal((2, 60, 2)), 0) * 0.1; q = [lags.percent_of_pairs(A, B, c, m, x * l[0], x * l[1], D, 1.0, 2.0) for D in (1.001, 10) for x in (0, 1)]; ch = lags.percent_of_pairs(A, B, c, m, l[0], l[1], 0, 1.0, 2.0)
+R.append(check("60 random pairs: founder control in %.0f%% (chemostat), %.0f%% and %.0f%% (D = 1.001, without and with lags), %.0f%% and %.0f%% (D = 10)" % (ch, *q), abs(q[0] - ch) < 4 and abs(q[1] - ch) < 6 and q[2] < 0.5 * ch and q[3] > q[2]))
+# irregular booms and busts (Figure 5): tenfold busts as frequent as equal booms act like 32-fold dilution; a sequence of equal events is regular dilution
+from boombust import irregular as ir
+r = np.random.default_rng(3); ev, n = [], 0
+while n < 200000: k = r.random() < 0.5; ev.append((ir.BOOM, 1.0) if k else (ir.BUST, 10.0)); n += k
+D = ts.effective_D(ir.growth(ev, 100)[0]); R.append(check("tenfold busts as frequent as booms: D_eff = %.1f" % D, abs(D - 32) < 2))
+P = ts.random_pairs(20000); q, x, a = ir.growth([(ir.BOOM, 0.9), (ir.BUST, 10.0)] * 60, 40); s = [100 * v for v in (ir.founder_control(P, q, x * 300 / x[0]), ts.founder_control(*P, 300.0, 10).mean())]; R.append(check("two species, D = 10, as a sequence of equal events and as regular dilution: %.2f and %.2f %% of media" % tuple(s), abs(s[0] - s[1]) < 0.03))
+D10 = (np.array([10.0]), np.array([0.9])); got = [m for m in range(80) if ir.stable_states(cm.pool("gen", 3, m, 300.0), *D10, cm.inocula(9, m))[0] > 1]; R.append(check("generalists K = 3, D = 10, the same samples as a repeated sequence: %s" % got, got == [31, 74]))
 sys.exit(0 if all(R) else 1)

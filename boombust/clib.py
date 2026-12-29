@@ -1,4 +1,4 @@
-"""Compiles the two C files on first use (needs gcc or clang) and loads them."""
+"""Compiles the C files on first use (needs gcc or clang) and loads them."""
 import ctypes, os, subprocess, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 

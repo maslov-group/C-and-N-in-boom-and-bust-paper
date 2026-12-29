@@ -6,13 +6,13 @@
 static inline double least(double a, double b) { return a < b ? a : b; }
 static inline double monod(double c, double n, double kc, double kn) { return least(c / (kc + c), n / (kn + n)); }
 void exponents(int np, const double *gr, const double *kcr, const double *knr, const double *Ycr, const double *Ynr, const double *gi, const double *kci, const double *kni,
-               const double *sc, const double *sn, int ne, const int *type, const double *val, int skip, double *out) {
+               const double *sc, const double *sn, int ne, const int *type, const double *val, const double *valn, int skip, double *out) {
     const int n1 = 24, n2 = 40;
     for (int a = 0; a < np; a++) {
         double b = 0, c = 0, n = 0, M = 0; int booms = 0;
         for (int e = 0; e < ne; e++) {
             if (type[e]) { b /= val[e]; c /= val[e]; n /= val[e]; continue; }
-            c += sc[a] * val[e]; n += sn[a] * val[e];
+            c += sc[a] * val[e]; n += sn[a] * valn[e];
             int lim = Ycr[a] * c <= Ynr[a] * n ? 0 : 1;                    /* the nutrient that the resident uses up: 0 carbon, 1 nitrogen */
             double s0 = lim ? n : c, Y = lim ? Ynr[a] : Ycr[a], b0 = b, b1 = b + Y * s0;
             if (booms++ >= skip && b0 > 0) {

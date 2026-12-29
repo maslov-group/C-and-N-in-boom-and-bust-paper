@@ -1,1 +1,1 @@
-"""Code of the paper "Boom-and-bust environments suppress multistability in microbial competition for essential nutrients" (S. Maslov)."""
+"""Code of the paper "Nutrient booms and busts suppress alternative stable states in microbial communities competing for essential nutrients" (S. Maslov)."""

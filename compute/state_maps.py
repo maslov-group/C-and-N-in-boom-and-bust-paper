@@ -1,4 +1,4 @@
-"""Data of Figure 3a: stable states of one pool of four specialists (K = 2) on a map of media. Total carbon and total nitrogen are fixed (2 C k0 each);
+"""Data of Figure 4a: stable states of one pool of four specialists (K = 2) on a map of media. Total carbon and total nitrogen are fixed (2 C k0 each);
 x is the share of carbon source 1, y the share of nitrogen source 1. Chemostat: exact list of states on 80 x 80 media. Serial dilution: 21 x 21 media, each started from
 its states at the previous, smaller dilution factor (the chemostat first), from equal densities and from three random inocula. About 10 minutes on two cores.
 Usage: python compute/state_maps.py [sample number of the pool]            python compute/state_maps.py search   (how the pool was chosen, about 6 minutes)"""

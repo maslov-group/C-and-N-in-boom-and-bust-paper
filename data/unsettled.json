@@ -1,0 +1,101 @@
+{
+ "note": "Inocula that had not settled in the count of stable states (C = 300 k0), up to three per medium, followed 50 times longer at higher accuracy. settled_same: they end in a state that other inocula of the medium reach; settled_other: in another state (or no other inoculum of the medium had settled); moving_*: still changing. D = 0: chemostat",
+ "tests": [
+  {
+   "kind": "gen",
+   "K": 3,
+   "D": 10.0,
+   "media": 1500,
+   "with_unsettled": 92,
+   "followed": 255,
+   "settled_same": 249,
+   "settled_other": 6,
+   "moving_same": 0,
+   "moving_other": 0
+  },
+  {
+   "kind": "gen",
+   "K": 3,
+   "D": 100.0,
+   "media": 1500,
+   "with_unsettled": 101,
+   "followed": 281,
+   "settled_same": 275,
+   "settled_other": 6,
+   "moving_same": 0,
+   "moving_other": 0
+  },
+  {
+   "kind": "gen",
+   "K": 3,
+   "D": 0.0,
+   "media": 1500,
+   "with_unsettled": 28,
+   "followed": 77,
+   "settled_same": 68,
+   "settled_other": 6,
+   "moving_same": 0,
+   "moving_other": 3
+  },
+  {
+   "kind": "gen",
+   "K": 3,
+   "D": 1.5,
+   "media": 1500,
+   "with_unsettled": 104,
+   "followed": 280,
+   "settled_same": 268,
+   "settled_other": 12,
+   "moving_same": 0,
+   "moving_other": 0
+  },
+  {
+   "kind": "spec",
+   "K": 3,
+   "D": 10.0,
+   "media": 1500,
+   "with_unsettled": 115,
+   "followed": 318,
+   "settled_same": 289,
+   "settled_other": 6,
+   "moving_same": 4,
+   "moving_other": 19
+  },
+  {
+   "kind": "spec",
+   "K": 3,
+   "D": 100.0,
+   "media": 1500,
+   "with_unsettled": 112,
+   "followed": 306,
+   "settled_same": 287,
+   "settled_other": 6,
+   "moving_same": 7,
+   "moving_other": 6
+  },
+  {
+   "kind": "spec",
+   "K": 3,
+   "D": 0.0,
+   "media": 1500,
+   "with_unsettled": 19,
+   "followed": 52,
+   "settled_same": 52,
+   "settled_other": 0,
+   "moving_same": 0,
+   "moving_other": 0
+  },
+  {
+   "kind": "spec",
+   "K": 3,
+   "D": 1.5,
+   "media": 1500,
+   "with_unsettled": 72,
+   "followed": 199,
+   "settled_same": 186,
+   "settled_other": 9,
+   "moving_same": 1,
+   "moving_other": 3
+  }
+ ]
+}

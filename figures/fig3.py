@@ -1,38 +1,49 @@
-"""Figure 3: from the chemostat to the extreme boom-and-bust limit.
-(a) one pool of four specialists: which species persist, against the split of carbon and of nitrogen between their two sources (compute/state_maps.py);
-(b) random pools at D = 100: how often the community is the one predicted for the limit, against the richness of the medium (compute/limit_accuracy.py)."""
-from common import data, save, plt, letter
+"""Figure 3: share of random media with two or more stable states.
+(a) in the chemostat against K; (b) generalists with K = 2 against D and C/k0; (c, d) against D at C = 300 k0; (e, f) against C/k0 at D = 1.5, in percent of the chemostat share.
+K = 1 (two species) is computed exactly: data/two_species_map.json (compute/two_species_map.py). K = 2 to 4: data/share_of_media.json (compute/share_of_media.py)."""
+from common import data, save, plt, letter, marker, SHADE, BUST, BOOM
 import numpy as np
-from matplotlib.colors import ListedColormap
-from matplotlib.patches import Patch
+from matplotlib.colors import LogNorm
 
-M = data("state_maps.json"); L = data("limit_accuracy.json"); TWO, OTHER = "#2b2b2b", "#e4e4e4"
-PAL = ["#8fbde0", "#f6b26b", "#9ed39a", "#c3b1e1", "#f4a6c0", "#e6d36a", "#8fd0c9", "#c9a27e", "#b5b5b5"]
-name = lambda q: " + ".join("%d%d" % (i // 2 + 1, i % 2 + 1) for i in range(4) if q >> i & 1)
-RULE, RULE21 = np.array(M["rule"]), np.array(M["rule21"])
-image = lambda key: np.array([[-2 if len(s) > 1 else (s[0] if s else -1) for s in r] for r in M["maps"][key]])      # -2: two or more states, -1: nothing settled
-maps = [("Chemostat", "chemostat")] + [("D = " + d, d) for d in ("1.5", "3", "10", "30", "100", "1000")] + [("D = 1000, 3000 k$_0$", "1000, C = 3000")]
-maps = [(t, image(k), RULE if k == "chemostat" else RULE21) for t, k in maps] + [("Rule of the limit", RULE, RULE)]
-every = np.concatenate([Z.ravel() for t, Z, R in maps]); codes = sorted({int(q) for q in every if q >= 0}, key=lambda q: -1000 * int((RULE == q).sum()) - int((every == q).sum()))
-big = [q for q in codes if (every == q).mean() > 0.03][:9]; col = {q: PAL[i] for i, q in enumerate(big)}; lut = [TWO, "#ffffff"] + [col.get(q, OTHER) for q in codes]; pos = {q: i + 2 for i, q in enumerate(codes)}; pos.update({-2: 0, -1: 1})
+T = data("two_species_map.json"); R = {(r["kind"], r["K"], r["D"], r["C"]): r for r in data("share_of_media.json")["cells"] if r["kind"] != "two"}
+R.update({("two", 1, d, c): dict(two=T["count"][i][j], samples=T["pairs"]) for i, c in enumerate(T["C"]) for j, d in enumerate(T["D"])})      # K = 1: exact
+R.update({("two", 1, q["D"], q["C"]): dict(two=q["count"], samples=T["pairs"]) for q in T["also"]})
+GEN, SPEC = [("two", 1), ("gen", 2), ("gen", 3), ("gen", 4)], [("spec", 2), ("spec", 3), ("spec", 4)]; D_ROW = 1.5; YLO, XC = 0.5, 0.0005           # panels e and f; lower edge; place of the chemostat
 
-fig = plt.figure(figsize=(7.2, 6.9)); gs = fig.add_gridspec(3, 5, height_ratios=[1, 1, 1.35], left=0.08, right=0.985, top=0.955, bottom=0.07, hspace=0.5, wspace=0.14)
-for i, (t, Z, R) in enumerate(maps):
-    a = fig.add_subplot(gs[i // 5, i % 5]); two = 100 * float((Z == -2).mean()); ok = 100 * float(np.mean(Z == R)); print("%-24s two states %5.1f%%   species as in the rule %3.0f%%" % (t, two, ok))
-    a.imshow(np.vectorize(pos.get)(Z), origin="lower", extent=(0, 1, 0, 1), cmap=ListedColormap(lut), vmin=-0.5, vmax=len(lut) - 0.5, interpolation="nearest", aspect="equal")
-    a.set_xticks([0, 0.5, 1]); a.set_xticklabels(["0", "0.5", "1"]); a.set_yticks([0, 0.5, 1]); a.set_yticklabels(["0", "0.5", "1"] if i % 5 == 0 else []); a.set_title(t, fontsize=8)
-    if i < len(maps) - 1: a.text(0.05, 0.05, ("two states: %.0f%%" if two >= 0.95 else "two states: %.1f%%") % two if two > 0 else "as in the rule: %.0f%%" % ok, transform=a.transAxes, fontsize=7, ha="left", va="bottom", bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.9))
-    if i % 5 == 0: a.set_ylabel("Share of nitrogen\nsource 1")
-    if i == 7: a.set_xlabel("Share of carbon source 1 in the carbon supply")
-    if i == 0: first = a
-k = fig.add_subplot(gs[1, 4]); k.axis("off")
-h = [Patch(fc=TWO, ec="none", label="two stable states")] + [Patch(fc=col[q], ec="none", label=name(q)) for q in big] + ([Patch(fc=OTHER, ec="0.6", lw=0.4, label="other, small")] if len(big) < len(codes) else [])
-k.legend(handles=h, loc="center left", bbox_to_anchor=(-0.12, 0.5), fontsize=7, title="Species present", title_fontsize=8, handlelength=1.1, labelspacing=0.22)._legend_box.align = "left"
+def interval(k, n, z=1.96):
+    p = k / n; m = (p + z * z / 2 / n) / (1 + z * z / n); h = z * np.sqrt(p * (1 - p) / n + z * z / 4 / n / n) / (1 + z * z / n); return m - h, m + h
+chem = lambda kind, K, C: R[kind, K, 0, C]["two"] / R[kind, K, 0, C]["samples"]
+def left(kind, K, D, C): r = R[kind, K, D, C]; c = chem(kind, K, C); return [100 * v / c for v in (r["two"] / r["samples"], *interval(r["two"], r["samples"]))]
+def curve(a, x, V, kind, K):
+    """a point without any medium with two states lies below the panel: the line leaves through the lower edge"""
+    v, lo, hi = np.array(V).T; s = marker(kind, K); ls = s.pop("ls"); w = np.where(v > 0, v, 0.2 * YLO); ok = v > 0; a.plot(x, w, ls=ls, lw=s["lw"], color=s["color"], zorder=2 + K); x = np.array(x)
+    a.errorbar(x[ok], v[ok], yerr=[v[ok] - np.maximum(lo[ok], 0.2 * YLO), hi[ok] - v[ok]], ls="none", elinewidth=0.7, zorder=3 + K, **s); return w
 
-b = fig.add_subplot(gs[2, 0:4]); CS = sorted({r["C"] for r in L})
-share = lambda kind, K, C: next(100 * r["as_predicted"] / r["media"] for r in L if (r["kind"], r["K"], r["C"]) == (kind, K, C))
-for kind, c, st, lab, x, y, ha in (("gen", "#1f5aa6", dict(marker="s", ms=5, mfc="#1f5aa6", ls="-"), "generalists:\nthe fastest species alone", 60, 88, "right"), ("spec", "#b5651d", dict(marker="o", ms=5.6, mfc="white", mew=1.5, ls=(0, (4, 2))), "specialists:\nthe rule of the limit", 260, 30, "left")):
-    V = np.array([[share(kind, K, C) for C in CS] for K in (2, 3, 4)]); b.fill_between(CS, V.min(0), V.max(0), color=c, alpha=0.16, lw=0, zorder=2); b.plot(CS, V.mean(0), color=c, lw=1.5, zorder=4, **st); b.text(x, y, lab, color=c, fontsize=8, ha=ha, va="center"); print(kind, "K = 2, 3, 4:", V.round().astype(int).tolist())
-b.set_xscale("log"); b.set_ylim(0, 104); b.set_xlim(7, 14000); b.minorticks_off(); b.set_xticks(CS); b.set_xticklabels(["%g" % c for c in CS]); b.set_yticks([0, 25, 50, 75, 100])
-b.set_xlabel("Richness of the medium, C/k$_0$"); b.set_ylabel("Community as predicted\n(% of media)"); b.set_title("Random pools at D = 100: the prediction holds in rich media")
-letter(first, "a", -0.5, 1.08); letter(b, "b", -0.13, 1.12); save(fig, "fig3")
+fig, axes = plt.subplots(3, 2, figsize=(7.2, 8.6), gridspec_kw=dict(height_ratios=[0.9, 1, 1])); fig.subplots_adjust(left=0.105, right=0.975, top=0.962, bottom=0.062, hspace=0.5, wspace=0.3); (aK, aB), (aG, aS), (aE, aF) = axes
+for ks, ls in ((GEN, "-"), (SPEC, (0, (4, 2)))):
+    v = [100 * chem(k, K, 300) for k, K in ks]; aK.plot([K for k, K in ks], v, ls=ls, color="0.55", lw=1.3, zorder=2)
+    for (k, K), y in zip(ks, v): s = marker(k, K); s.update(ls="none", ms=s["ms"] + 2.5); aK.plot([K], [y], zorder=5, **s)
+aK.set_yscale("log"); aK.set_ylim(0.2, 70); aK.set_xlim(0.6, 4.4); aK.minorticks_off(); aK.set_xticks([1, 2, 3, 4]); aK.set_yticks([0.3, 1, 3, 10, 30]); aK.set_yticklabels(["0.3", "1", "3", "10", "30"])
+aK.set_xlabel("K, number of resources per essential nutrient"); aK.set_ylabel("Media with two or\nmore states (%)"); aK.set_title("Chemostat (C = 300 k$_0$)"); aK.text(1.05, 26, "generalists", fontsize=8, color="0.25"); aK.text(2.75, 0.45, "specialists", fontsize=8, color="0.25")
+
+DS, CM = [0, 1.01, 1.03, 1.1, 1.5, 3, 10, 100, 1000], [3, 10, 30, 100, 300, 1000, 3000]; norm, cm = LogNorm(0.1, 14), plt.get_cmap("viridis")
+Z = np.array([[100 * R["gen", 2, d, c]["two"] / R["gen", 2, d, c]["samples"] if ("gen", 2, d, c) in R else np.nan for d in DS] for c in CM]); print("K = 2:", Z.round(2).tolist())
+im = aB.imshow(Z, origin="lower", aspect="auto", cmap=cm, norm=norm)
+for i in range(Z.shape[0]):
+    for j in np.where(np.isfinite(Z[i]))[0]: c = cm(norm(max(Z[i, j], 0.1))); aB.text(j, i, ("%.0f" if Z[i, j] >= 9.95 else "%.1f" if Z[i, j] >= 0.095 else "%.2f") % Z[i, j], ha="center", va="center", fontsize=6.5, color="white" if np.dot(c[:3], (0.299, 0.587, 0.114)) < 0.55 else "black")
+aB.axvline(0.5, color="white", lw=2.5); aB.set_xticks(range(len(DS))); aB.set_xticklabels(["chem."] + ["%g" % d for d in DS[1:]], fontsize=6.5); aB.set_yticks(range(len(CM))); aB.set_yticklabels(["%g" % c for c in CM]); aB.tick_params(length=0)
+for s in aB.spines.values(): s.set_visible(False)
+aB.set_xlabel(BUST); aB.set_ylabel(BOOM); aB.set_title("Generalists, K = 2: media with\ntwo or more states (%)")
+
+for a, ks, t in ((aG, GEN, "Generalists (C = 300 k$_0$)"), (aS, SPEC, "Specialists (C = 300 k$_0$)")):
+    a.axhline(100, color="0.45", lw=0.7, ls=":", zorder=1)
+    for kind, K in ks:
+        D = sorted(d for k, q, d, C in R if (k, q, C) == (kind, K, 300) and 1 < d <= 1000); v = curve(a, [d - 1 for d in D], [left(kind, K, d, 300) for d in D], kind, K); a.plot([XC, D[0] - 1], [100, v[0]], ls=(0, (1, 1.6)), lw=1.3, color=SHADE[K], zorder=3 + K)
+    a.plot([XC], [100], "D", ms=5, color="0.25", zorder=9, clip_on=False); a.set_xscale("log"); a.set_xlim(0.0003, 2500); a.set_xticks([XC, 0.01, 0.1, 0.5, 2, 9, 99, 999]); a.set_xticklabels(["chem.", "1.01", "1.1", "1.5", "3", "10", "100", "1000"]); a.set_xlabel(BUST); a.set_title(t)
+for a, ks, t in ((aE, GEN, "Generalists (D = %g)"), (aF, SPEC, "Specialists (D = %g)")):
+    a.axhline(100, color="0.45", lw=0.7, ls=":", zorder=1); CS = [3, 10, 30, 100, 300, 1000, 3000]
+    for kind, K in ks: C = [c for c in CS if (kind, K, D_ROW, c) in R]; curve(a, C, [left(kind, K, D_ROW, c) for c in C], kind, K)
+    a.set_xscale("log"); a.set_xlim(2.2, 4200); a.set_xticks(CS); a.set_xticklabels(["%g" % c for c in CS]); a.set_xlabel(BOOM); a.set_title(t % D_ROW)
+for a in (aG, aS, aE, aF): a.set_yscale("log"); a.set_ylim(YLO, 200); a.minorticks_off(); a.set_yticks([1, 3, 10, 30, 100]); a.set_yticklabels(["1", "3", "10", "30", "100"]); a.set_ylabel("Media with two or more\nstates, % of chemostat")
+for a, l in zip(axes.ravel(), "abcdef"): letter(a, l, -0.2, 1.05)
+save(fig, "fig3")

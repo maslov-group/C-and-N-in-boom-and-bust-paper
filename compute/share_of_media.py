@@ -1,6 +1,6 @@
-"""Share of random media with two or more stable states (Figure 2, and the lag figure of the SI): runs a set of cells and writes one summary.
+"""Share of random media with two or more stable states (Figure 3, and the lag figure of the SI): runs a set of cells and writes one summary.
 A cell is: kind of pool, K, D (0: chemostat), C/k0, lag setting, number of samples. Finished chunks are kept in data/share_chunks, so a run can be stopped and continued.
-Specialists in the chemostat are counted with the exact list. The full set takes about 500 CPU hours; every cell can be run alone.
+Specialists in the chemostat are counted with the exact list. The full set takes about 700 CPU hours; every cell can be run alone.
 Usage: python compute/share_of_media.py CELLS.txt OUT.json        one cell per line, e.g.  gen 3 10 300 none 6000
 The output has the form of data/share_of_media.json; `media` lists the sample numbers of the media with two or more stable states."""
 import json, os, sys

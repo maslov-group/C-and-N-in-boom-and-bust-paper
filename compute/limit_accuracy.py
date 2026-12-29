@@ -1,4 +1,4 @@
-"""Data of Figure 3b: how often the community of the full model is the one predicted for the extreme limit. Random pools and media at D = 100, one inoculum (equal densities).
+"""Data of Figure 4b: how often the community of the full model is the one predicted for the extreme limit. Random pools and media at D = 100, one inoculum (equal densities).
 Prediction: for specialists the one-pass rule, for generalists the fastest species alone. About 2 hours on two cores."""
 import json, os, sys
 from concurrent.futures import ProcessPoolExecutor

@@ -82,7 +82,7 @@ def draw():
         gg = np.linspace(0, 1, 4001); vv = np.interp(gg, f, v)
         vv = np.where(gg < f[0], gg * (1 - gg) * sa, vv); vv = np.where(gg > f[-1], gg * (1 - gg) * sb, vv)
         return gg, -np.concatenate([[0], np.cumsum(0.5 * (vv[1:] + vv[:-1]) * np.diff(gg))])
-    T(XM - 0.50, TT, "(b)  Founder control fades\n       as the dilution factor grows", linespacing=1.25, **TIT)
+    T(XM - 0.50, TT, "(b)  Founder control fades\n       as busts get stronger", linespacing=1.25, **TIT)
     XL = (-1.75, 1.25)
     for j, D in enumerate(DS):
         r = R[D]; x1, x2, bi = r["x1"], r["x2"], r["bist"]; lo, hi = min(x1, x2), max(x1, x2); col = GREEN if bi else PURPLE
@@ -113,7 +113,7 @@ def draw():
         if j == 0: ax.set_ylabel("landscape", fontsize=8); first.append(ax)
     for ax in first: ax.yaxis.set_label_coords(-0.40, 0.5)             # the three row labels on one vertical line
 
-    # ---------------- (c) window width in the plane of Fig. 2: dilution factor (bust) against the richness of the medium ----------------
+    # ---------------- (c) window width in the plane of Fig. 3b: dilution factor (bust) against the richness of the medium ----------------
     G = data("fig1_map.json"); Wd, CG, DM1 = np.array(G["width"], float), np.array(G["C"]), np.array(G["D_minus_1"]); dk, dg, rhoF = 0.9, 0.1, 0.2
     wpos, wneg, ncol = 1.4, 0.3, 255
     def ramp(a, m): tt = np.linspace(0, 1, len(a)); return np.column_stack([np.interp(np.linspace(0, 1, m), tt, np.array(a)[:, q]) for q in range(3)])
@@ -140,7 +140,7 @@ def draw():
         axc.text(tx, ty, s, **{**dict(fontsize=7, fontweight="bold", linespacing=1.2, zorder=7), **kw})
     Dt = [1.01, 1.1, 2, 10, 100, 1000]; yt = [3, 10, 30, 100, 300, 1000, 3000]        # ticks labeled with D itself, placed at D - 1 on the logarithmic axis
     axc.set_xticks([d - 1 for d in Dt]); axc.set_xticklabels(["%g" % d for d in Dt]); axc.set_yticks(yt); axc.set_yticklabels(["%g" % t for t in yt]); axc.minorticks_off()
-    axc.set_xlabel("dilution factor $D$  (log scale of $D-1$)", labelpad=1.5); axc.set_ylabel("richness of the medium,  $C/k$", labelpad=1.0)
+    axc.set_xlabel("bust strength (dilution factor $D$)", labelpad=1.5); axc.set_ylabel("boom strength,  $C/k$", labelpad=1.0)
     cax = A(XL0 + WL + 0.07, MT2, 0.09, MH2); cb = fig.colorbar(m, cax=cax); cb.ax.tick_params(labelsize=7, width=0.6, length=2.5); cb.outline.set_linewidth(0.6)
     cb.set_ticks([-0.3, 0, 0.5, 1.0, 1.4]); cb.set_ticklabels(["0.3", "0", "0.5", "1.0", "1.4"])
     cb.set_label("width of the N:C window (decades)", fontsize=7, labelpad=3)
